@@ -41,7 +41,7 @@ public class TelaPrincipal extends javax.swing.JFrame {
         jMenuBar1 = new javax.swing.JMenuBar();
         clienteMenu = new javax.swing.JMenu();
         btnClienteCadastro = new javax.swing.JMenuItem();
-        jMenuItem2 = new javax.swing.JMenuItem();
+        btnClienteGerenciamento = new javax.swing.JMenuItem();
         jMenu2 = new javax.swing.JMenu();
         jMenuItem1 = new javax.swing.JMenuItem();
         jMenu1 = new javax.swing.JMenu();
@@ -49,8 +49,18 @@ public class TelaPrincipal extends javax.swing.JFrame {
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setIconImages(null);
+        addWindowListener(new java.awt.event.WindowAdapter() {
+            public void windowOpened(java.awt.event.WindowEvent evt) {
+                formWindowOpened(evt);
+            }
+        });
 
+        jdpPrincipal.setAutoscrolls(true);
         jdpPrincipal.setPreferredSize(new java.awt.Dimension(1920, 1080));
+
+        lblPrincipalData.setBackground(new java.awt.Color(255, 204, 204));
+        lblPrincipalData.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
+        lblPrincipalData.setForeground(new java.awt.Color(255, 204, 204));
 
         jdpPrincipal.setLayer(lblPrincipalData, javax.swing.JLayeredPane.DEFAULT_LAYER);
 
@@ -59,15 +69,15 @@ public class TelaPrincipal extends javax.swing.JFrame {
         jdpPrincipalLayout.setHorizontalGroup(
             jdpPrincipalLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jdpPrincipalLayout.createSequentialGroup()
-                .addContainerGap(1617, Short.MAX_VALUE)
-                .addComponent(lblPrincipalData, javax.swing.GroupLayout.PREFERRED_SIZE, 297, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap(1577, Short.MAX_VALUE)
+                .addComponent(lblPrincipalData, javax.swing.GroupLayout.PREFERRED_SIZE, 307, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addContainerGap())
         );
         jdpPrincipalLayout.setVerticalGroup(
             jdpPrincipalLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jdpPrincipalLayout.createSequentialGroup()
-                .addGap(0, 1032, Short.MAX_VALUE)
-                .addComponent(lblPrincipalData, javax.swing.GroupLayout.PREFERRED_SIZE, 48, javax.swing.GroupLayout.PREFERRED_SIZE))
+            .addGroup(jdpPrincipalLayout.createSequentialGroup()
+                .addComponent(lblPrincipalData, javax.swing.GroupLayout.PREFERRED_SIZE, 48, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(0, 1016, Short.MAX_VALUE))
         );
 
         clienteMenu.setText("Clientes");
@@ -85,8 +95,13 @@ public class TelaPrincipal extends javax.swing.JFrame {
         });
         clienteMenu.add(btnClienteCadastro);
 
-        jMenuItem2.setText("Cliente");
-        clienteMenu.add(jMenuItem2);
+        btnClienteGerenciamento.setText("Cliente");
+        btnClienteGerenciamento.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnClienteGerenciamentoActionPerformed(evt);
+            }
+        });
+        clienteMenu.add(btnClienteGerenciamento);
 
         jMenuBar1.add(clienteMenu);
 
@@ -125,11 +140,11 @@ public class TelaPrincipal extends javax.swing.JFrame {
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addComponent(jdpPrincipal, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+            .addComponent(jdpPrincipal, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, 1890, Short.MAX_VALUE)
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addComponent(jdpPrincipal, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+            .addComponent(jdpPrincipal, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, 1064, Short.MAX_VALUE)
         );
 
         pack();
@@ -167,17 +182,21 @@ public class TelaPrincipal extends javax.swing.JFrame {
 
 
     }//GEN-LAST:event_jMenu1ActionPerformed
-private void formWindowOpened(java.awt.event.WindowEvent evt) {                                  
+
+    private void btnClienteGerenciamentoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnClienteGerenciamentoActionPerformed
+       jifClientes clientes = new jifClientes();
+       jdpPrincipal.add(clientes);
+       clientes.setVisible(true);
+    }//GEN-LAST:event_btnClienteGerenciamentoActionPerformed
+
+    private void formWindowOpened(java.awt.event.WindowEvent evt) {//GEN-FIRST:event_formWindowOpened
         // TODO add your handling code here:
-        
-        //data 
+         //data 
         Date data = new Date();
     DateFormat formatador =DateFormat.getDateInstance(DateFormat.FULL);
     lblPrincipalData.setText(formatador.format(data));
-    
-    
-    
-    }                                 
+    }//GEN-LAST:event_formWindowOpened
+                                
     /**
      * @param args the command line arguments
      */
@@ -210,9 +229,10 @@ private void formWindowOpened(java.awt.event.WindowEvent evt) {
             public void run() {
                 JFrame frame = new JFrame("Janela cheia");
                 frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-                frame.setSize(1920,1080);
+                frame.setUndecorated(true);
+                frame.setSize(1400,1050);
                 frame.setExtendedState(JFrame.MAXIMIZED_BOTH);
-                new TelaPrincipal().setVisible(true);
+                
             }
         });
     }
@@ -220,12 +240,12 @@ private void formWindowOpened(java.awt.event.WindowEvent evt) {
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JMenuItem AddFuncionario;
     private javax.swing.JMenuItem btnClienteCadastro;
+    private javax.swing.JMenuItem btnClienteGerenciamento;
     private javax.swing.JMenu clienteMenu;
     private javax.swing.JMenu jMenu1;
     private javax.swing.JMenu jMenu2;
     private javax.swing.JMenuBar jMenuBar1;
     private javax.swing.JMenuItem jMenuItem1;
-    private javax.swing.JMenuItem jMenuItem2;
     private javax.swing.JDesktopPane jdpPrincipal;
     private javax.swing.JLabel lblPrincipalData;
     // End of variables declaration//GEN-END:variables

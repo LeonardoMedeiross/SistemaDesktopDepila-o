@@ -4,6 +4,7 @@
  */
 package view;
 
+import controller.jifAddFuncionarioController;
 import dao.Conexao;
 import dao.UsuarioDAO;
 import java.sql.Connection;
@@ -11,6 +12,9 @@ import java.sql.PreparedStatement;
 import java.sql.SQLException;
 import java.util.logging.Level;
 import java.util.logging.Logger;
+import javax.swing.JOptionPane;
+import javax.swing.JPasswordField;
+import javax.swing.JTextField;
 import models.Usuario;
 
 /**
@@ -19,11 +23,14 @@ import models.Usuario;
  */
 public class jifAddFuncionario extends javax.swing.JInternalFrame {
 
+    private final jifAddFuncionarioController controller;
+
     /**
      * Creates new form jifAddFuncionario
      */
     public jifAddFuncionario() {
         initComponents();
+        controller = new jifAddFuncionarioController(this);
     }
 
     /**
@@ -38,8 +45,12 @@ public class jifAddFuncionario extends javax.swing.JInternalFrame {
         jButton1 = new javax.swing.JButton();
         jLabel1 = new javax.swing.JLabel();
         jLabel2 = new javax.swing.JLabel();
-        jTextField1 = new javax.swing.JTextField();
-        jPasswordField1 = new javax.swing.JPasswordField();
+        txtFuncionarioAdd = new javax.swing.JTextField();
+        jSenha = new javax.swing.JPasswordField();
+
+        setClosable(true);
+        setIconifiable(true);
+        setCursor(new java.awt.Cursor(java.awt.Cursor.DEFAULT_CURSOR));
 
         jButton1.setText("Adicionar");
         jButton1.addActionListener(new java.awt.event.ActionListener() {
@@ -52,9 +63,9 @@ public class jifAddFuncionario extends javax.swing.JInternalFrame {
 
         jLabel2.setText("Senha");
 
-        jPasswordField1.addActionListener(new java.awt.event.ActionListener() {
+        jSenha.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                jPasswordField1ActionPerformed(evt);
+                jSenhaActionPerformed(evt);
             }
         });
 
@@ -74,8 +85,8 @@ public class jifAddFuncionario extends javax.swing.JInternalFrame {
                         .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
                     .addGroup(layout.createSequentialGroup()
                         .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                            .addComponent(jPasswordField1)
-                            .addComponent(jTextField1, javax.swing.GroupLayout.DEFAULT_SIZE, 434, Short.MAX_VALUE))
+                            .addComponent(jSenha)
+                            .addComponent(txtFuncionarioAdd, javax.swing.GroupLayout.DEFAULT_SIZE, 434, Short.MAX_VALUE))
                         .addGap(93, 93, 93))))
         );
         layout.setVerticalGroup(
@@ -88,10 +99,10 @@ public class jifAddFuncionario extends javax.swing.JInternalFrame {
                         .addGap(40, 40, 40))
                     .addGroup(layout.createSequentialGroup()
                         .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                            .addComponent(jTextField1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(txtFuncionarioAdd, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                             .addComponent(jLabel1))
                         .addGap(18, 18, 18)
-                        .addComponent(jPasswordField1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addComponent(jSenha, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addGap(34, 34, 34)))
                 .addComponent(jButton1)
                 .addContainerGap(130, Short.MAX_VALUE))
@@ -101,28 +112,39 @@ public class jifAddFuncionario extends javax.swing.JInternalFrame {
     }// </editor-fold>//GEN-END:initComponents
 
     private void jButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton1ActionPerformed
-        Usuario usuario = new Usuario("Sandro", "1234");
-        try {
-            Connection conexao = new Conexao().getConnection();
-            UsuarioDAO dao = new UsuarioDAO(conexao);
-            dao.insert(usuario);
-        } catch (SQLException ex) {
-            Logger.getLogger(jifAddFuncionario.class.getName()).log(Level.SEVERE, null, ex);
-        }
-        
+
+
+    controller.salvaFuncionario();
         
     }//GEN-LAST:event_jButton1ActionPerformed
 
-    private void jPasswordField1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jPasswordField1ActionPerformed
+    private void jSenhaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jSenhaActionPerformed
         // TODO add your handling code here:
-    }//GEN-LAST:event_jPasswordField1ActionPerformed
+    }//GEN-LAST:event_jSenhaActionPerformed
 
+    public JPasswordField getjSenha() {
+        return jSenha;
+    }
+
+    public void setjSenha(JPasswordField jSenha) {
+        this.jSenha = jSenha;
+    }
+
+    public JTextField getTxtFuncionarioAdd() {
+        return txtFuncionarioAdd;
+    }
+
+    public void setTxtFuncionarioAdd(JTextField txtFuncionarioAdd) {
+        this.txtFuncionarioAdd = txtFuncionarioAdd;
+    }
+
+    
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton jButton1;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel2;
-    private javax.swing.JPasswordField jPasswordField1;
-    private javax.swing.JTextField jTextField1;
+    private javax.swing.JPasswordField jSenha;
+    private javax.swing.JTextField txtFuncionarioAdd;
     // End of variables declaration//GEN-END:variables
 }
