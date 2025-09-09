@@ -43,17 +43,6 @@ public void salvarCliente() {
         JOptionPane.showMessageDialog(null, "Cliente salvo com sucesso !!");
     } catch (SQLException e) {
         Logger.getLogger(jifCadastro.class.getName()).log(Level.SEVERE, null, e);
-        if(nome == null){
-            JOptionPane.showMessageDialog(null, "Falta nome !!");
-        }if(endereco == null){
-        JOptionPane.showMessageDialog(null, "Falta o endereço !!");
-        }
-        if(cpf == null){
-        JOptionPane.showMessageDialog(null, "Falta o cpf !!");
-        }
-        if(tel == null){
-        JOptionPane.showMessageDialog(null, "Falta o telefone !!");
-        }
         JOptionPane.showMessageDialog(null, "Cliente não Cadastrado !!");
     }
 }

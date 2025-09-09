@@ -6,7 +6,6 @@ package controller;
 
 import dao.ClienteDAO;
 import dao.Conexao;
-import dao.ConexaoCliente;
 import java.sql.Connection;
 import java.sql.SQLException;
 import javax.swing.JOptionPane;

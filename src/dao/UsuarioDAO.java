@@ -27,9 +27,11 @@ public class UsuarioDAO {
     public void insert (Usuario usuario) throws SQLException{
    
        
-         String sql = "INSERT INTO usuario (usuario, senha) VALUES ('"+ usuario.getNome() +"', '"+ usuario.getSenha() +"');";
+         String sql = "INSERT INTO usuario (usuario, senha) VALUES (? , ? );";
         
         PreparedStatement statement = conexao.prepareStatement(sql);  
+        statement.setString(1, usuario.getNome());
+        statement.setString(2, usuario.getSenha());
         statement.execute();
         
        
@@ -37,9 +39,10 @@ public class UsuarioDAO {
     }
     
     public boolean existePorUsuarioSenha(Usuario usuarioAutenticar) throws SQLException {
-    String sql = "SELECT * FROM usuario WHERE usuario = '" + usuarioAutenticar.getNome() + 
-                 "' AND senha = '" + usuarioAutenticar.getSenha() + "'";
+    String sql = "SELECT * FROM usuario WHERE usuario = ? and senha = ? ";
     PreparedStatement statement = conexao.prepareStatement(sql);
+    statement.setString(1, usuarioAutenticar.getNome());
+    statement.setString(2,usuarioAutenticar.getSenha());
     statement.execute();
     ResultSet resul = statement.getResultSet();
     return resul.next();

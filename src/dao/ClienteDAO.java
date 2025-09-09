@@ -17,24 +17,29 @@ public class ClienteDAO {
 
     public void inserirCliente(Clientes clientes) throws SQLException {
         
-         String sql = "insert into clientes (nome , endereco, cpf , tel) values ('"+ clientes.getNome() + "' , '"+ clientes.getEndereco()+"' , '"+ clientes.getCpf() + "', '"+ clientes.getTel()+ "');";
+         String sql = "insert into clientes (nome , endereco, cpf , tel) values (?,?,?,?);";
         
         PreparedStatement statement = connectionClientes.prepareStatement(sql);  
+        statement.setString(1, clientes.getNome());
+        statement.setString(2, clientes.getEndereco());
+        statement.setString(3, clientes.getCpf());
+        statement.setString(4, clientes.getTel());
         statement.execute();
-        
-             connectionClientes.close();
      
     }
 
    public Clientes localizarCliente(Clientes cliente) throws SQLException {
-    String sql = "SELECT * FROM clientes WHERE nome = '" + cliente.getNome() + "'";
-    String sqlEndereco = "SELECT * FROM clientes WHERE endereco = '" + cliente.getEndereco()+ "'";
+    String sql = "SELECT * FROM clientes WHERE nome = ? and endereco = ? and cpf = ? and tel = ?";
+    
     
     PreparedStatement stmt = connectionClientes.prepareStatement(sql);
+    stmt.setString(1, cliente.getNome());
+    stmt.setString(2, cliente.getEndereco());
+    stmt.setString(3, cliente.getCpf());
+    stmt.setString(4, cliente.getTel());
     ResultSet rs = stmt.executeQuery();
     
-    PreparedStatement stmtEndereco = connectionClientes.prepareStatement(sqlEndereco);
-    ResultSet rsEndereco = stmtEndereco.executeQuery();
+    
 
     if (rs.next()) {
         String nome = rs.getString("nome");
@@ -44,13 +49,7 @@ public class ClienteDAO {
         return new Clientes(nome, endereco, cpf ,tel);
     }
     
-    if (rsEndereco.next()) {
-        String nome = rs.getString("nome");
-        String endereco = rs.getString("endereco");
-        String cpf = rs.getString("cpf");
-        String tel = rs.getString("tel");
-        return new Clientes(nome, endereco, cpf ,tel);
-    }
+   
     return null; 
         
 }
